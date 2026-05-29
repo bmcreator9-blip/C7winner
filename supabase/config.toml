@@ -1,0 +1,118 @@
+project_id = "smcwrriaraptzjhqdktg"
+
+[functions]
+  [functions.admin-casino]
+    verify_jwt = false
+  [functions.admin-payouts]
+    verify_jwt = true
+  [functions.admin-paypal-intents]
+    verify_jwt = true
+  [functions.admin-test-email]
+    verify_jwt = false
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.automation-webhook]
+    verify_jwt = false
+  [functions.capture-paypal-order]
+    verify_jwt = true
+  [functions.casino-transfer]
+    verify_jwt = false
+  [functions.casino-withdraw]
+    verify_jwt = false
+  [functions.ccavenue-response]
+    verify_jwt = false
+  [functions.check-tpsl]
+    verify_jwt = false
+  [functions.create-ccavenue-order]
+    verify_jwt = true
+  [functions.create-checkout]
+    verify_jwt = true
+  [functions.create-fiat-topup]
+    verify_jwt = false
+  [functions.create-paypal-order]
+    verify_jwt = true
+  [functions.create-razorpay-order]
+    verify_jwt = true
+  [functions.create-stripe-payment-intent]
+    verify_jwt = true
+  [functions.verify-stripe-payment]
+    verify_jwt = true
+  [functions.cron-scan-deposits]
+    verify_jwt = false
+  [functions.generate-platform-wallets]
+    verify_jwt = true
+  [functions.get-paypal-config]
+    verify_jwt = false
+  [functions.handle-email-suppression]
+    verify_jwt = false
+  [functions.handle-email-unsubscribe]
+    verify_jwt = false
+  [functions.mines-cashout]
+    verify_jwt = false
+  [functions.mines-reveal]
+    verify_jwt = false
+  [functions.notify-admins]
+    verify_jwt = false
+  [functions.notify-event]
+    verify_jwt = false
+  [functions.payments-webhook]
+    verify_jwt = false
+  [functions.paypal-webhook]
+    verify_jwt = false
+  [functions.place-bet]
+    verify_jwt = false
+  [functions.platform-health]
+    verify_jwt = false
+  [functions.preview-transactional-email]
+    verify_jwt = false
+  [functions.process-deposit]
+    verify_jwt = true
+  [functions.process-email-queue]
+    verify_jwt = true
+  [functions.process-swap]
+    verify_jwt = true
+  [functions.process-withdrawal]
+    verify_jwt = true
+  [functions.razorpay-webhook]
+    verify_jwt = false
+  [functions.razorpay-create-order]
+    verify_jwt = true
+  [functions.rotate-seed]
+    verify_jwt = false
+  [functions.scan-user-deposits]
+    verify_jwt = false
+  [functions.scheduled-tasks]
+    verify_jwt = false
+  [functions.send-otp-email]
+    verify_jwt = false
+  [functions.send-telegram-broadcast]
+    verify_jwt = true
+  [functions.send-transactional-email]
+    verify_jwt = true
+  [functions.settle-sports-fixtures]
+    verify_jwt = false
+  [functions.settle-trading]
+    verify_jwt = false
+  [functions.submit-payout-request]
+    verify_jwt = true
+  [functions.sync-sports-fixtures]
+    verify_jwt = false
+  [functions.treasury-balances]
+    verify_jwt = false
+  [functions.telegram-webhook]
+    verify_jwt = false
+  [functions.channel-broadcast-engine]
+    verify_jwt = false
+  [functions.verify-fiat-topup]
+    verify_jwt = false
+  [functions.verify-otp-email]
+    verify_jwt = false
+  [functions.verify-razorpay-payment]
+    verify_jwt = true
+  [functions.verify-two-factor-pin]
+    verify_jwt = true
+  [functions.log-payment-error]
+    verify_jwt = false
+  [functions.reconcile-runner]
+    verify_jwt = false
+

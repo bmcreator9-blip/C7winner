@@ -1,0 +1,16 @@
+{
+  "name": "c7-supabase-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "c7-supabase-mcp": "./index.mjs"
+  },
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}

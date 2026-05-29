@@ -1,0 +1,612 @@
+/* Cinema design system — Emerald Vault tokens, glass, neon, animations */
+:root {
+  --c-bg: #04100B;
+  --c-deep: #020806;
+  --c-mid: #071C14;
+  --c-surface: rgba(61,217,166,0.04);
+  --c-glass: rgba(11,31,23,0.72);
+  --c-border: rgba(61,217,166,0.18);
+  --c-hairline: rgba(61,217,166,0.28);
+  --c-gold: #FFCC00;
+  --c-gold2: #FFAA00;
+  --c-mint: #3DD9A6;
+  --c-mint2: #1FB97F;
+  --c-neon: #3DD9A6;
+  --c-purple: #1FB97F;
+  --c-pink: #3DD9A6;
+  --c-danger: #FF4D6D;
+  --c-success: #3DD9A6;
+  --c-text: #F2FFF8;
+  --c-muted: rgba(242,255,248,0.62);
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+  --blur-glass: blur(14px) saturate(160%);
+  --shadow-ground: 0 24px 60px -30px rgba(0,0,0,0.9);
+  --shadow-gold: 0 0 30px rgba(255,204,0,0.25), 0 0 60px rgba(255,170,0,0.10);
+  --shadow-neon: 0 0 22px rgba(61,217,166,0.30), 0 0 48px rgba(61,217,166,0.12);
+  --shadow-purple: 0 0 30px rgba(31,185,127,0.35);
+}
+
+@media (max-width: 768px) {
+  :root { --blur-glass: blur(8px) saturate(150%); }
+}
+
+html, body { background: var(--c-bg); color: var(--c-text); }
+
+/* Page enter — instant (no animation for perceived speed) */
+.cinema-page { }
+@keyframes pageEnter { from { opacity:1; } to { opacity:1; } }
+
+/* Glass card */
+.glass-card {
+  background: var(--c-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-gold);
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+}
+.glass-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: var(--shadow-gold), 0 20px 60px rgba(0,0,0,0.5); }
+
+/* Neon button */
+.btn-neon {
+  background: linear-gradient(135deg, var(--c-gold), var(--c-gold2));
+  color: #000;
+  font-weight: 800;
+  border-radius: 14px;
+  padding: 14px 28px;
+  border: none;
+  box-shadow: var(--shadow-gold);
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.btn-neon::after { content:''; position:absolute; inset:0; background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent); border-radius: inherit; pointer-events:none; }
+.btn-neon:active { transform: scale(0.93); box-shadow: 0 0 8px rgba(0,255,136,0.4); }
+.btn-neon:hover { transform: scale(1.04); box-shadow: 0 0 40px rgba(0,255,136,0.6), 0 8px 30px rgba(0,0,0,0.4); }
+
+/* Shimmer text */
+@keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+.shimmer-text {
+  background: linear-gradient(90deg, var(--c-gold), #fff, var(--c-gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Floating orbs */
+@keyframes orb-float { 0%,100% { transform: translateY(0) scale(1); opacity:0.6; } 50% { transform: translateY(-30px) scale(1.1); opacity:1; } }
+.orb { position:absolute; border-radius:50%; filter:blur(60px); animation: orb-float 6s ease-in-out infinite; pointer-events:none; }
+@media (max-width: 768px) { .orb { filter: blur(40px); } }
+
+/* Live pulse */
+@keyframes livepulse { 0%,100% { box-shadow:0 0 0 0 rgba(0,255,136,0.7); } 70% { box-shadow:0 0 0 8px rgba(0,255,136,0); } }
+.live-dot { width:8px; height:8px; background:var(--c-success); border-radius:50%; animation:livepulse 1.5s infinite; display:inline-block; }
+
+/* Number tick */
+@keyframes tick-up { from { transform:translateY(100%); opacity:0; } to { transform:translateY(0); opacity:1; } }
+.tick-num { animation: tick-up 0.3s cubic-bezier(0.34,1.56,0.64,1) both; display:inline-block; }
+
+/* Animated conic gradient border */
+@keyframes border-spin { to { --angle: 360deg; } }
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.gradient-border {
+  position: relative;
+  background: var(--c-glass);
+  border-radius: var(--radius-xl);
+  isolation: isolate;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), var(--c-gold), var(--c-purple), var(--c-pink), var(--c-gold));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: border-spin 6s linear infinite;
+  pointer-events:none;
+  z-index: -1;
+}
+
+/* Marquee */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { display:inline-flex; gap: 2rem; animation: marquee 30s linear infinite; white-space: nowrap; }
+
+/* Cinema inputs */
+.cinema-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,255,136,0.2);
+  border-radius: 14px;
+  color: var(--c-text);
+  padding: 14px 18px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+.cinema-input:focus { outline:none; border-color: var(--c-gold); box-shadow: 0 0 0 3px rgba(0,255,136,0.15); }
+
+/* Game grid perf hint */
+.game-grid { contain: layout style paint; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-page, .shimmer-text, .orb, .live-dot, .tick-num, .gradient-border::before, .marquee-track { animation: none !important; }
+}
+
+/* ============== MOBILE PERFORMANCE GATE ==============
+   Kill always-on infinite animations and heavy blur on touch / small
+   viewports. Desktop keeps the full cinema treatment. */
+@media (pointer: coarse), (max-width: 768px) {
+  :root {
+    --blur-glass: blur(0);
+  }
+  .orb,
+  .marquee-track,
+  .shimmer-text,
+  .gradient-border::before,
+  .avatar-gold-ring,
+  .stars-drift,
+  .live-dot {
+    animation: none !important;
+  }
+  .orb { display: none !important; }
+  .dtx-luxury-card,
+  .dtx-card,
+  [class*="dtx-luxury"],
+  .casino-glass,
+  [data-slot="card"],
+  .rounded-lg.border.bg-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+
+/* ============== GLOBAL RETROFIT ==============
+   Apply cinema language to existing components without per-file edits.
+*/
+
+/* All dtx luxury cards become cinema glass */
+.dtx-luxury-card,
+.dtx-card,
+[class*="dtx-luxury"],
+.casino-glass {
+  background: var(--c-glass) !important;
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--c-border) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-gold);
+}
+
+/* shadcn Card → glass */
+[data-slot="card"], .rounded-lg.border.bg-card {
+  background: var(--c-glass) !important;
+  border-color: var(--c-border) !important;
+  backdrop-filter: var(--blur-glass);
+}
+
+/* All inputs → cinema-input look (excluding checkboxes/radios/range) */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+textarea,
+select {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(0,255,136,0.2) !important;
+  border-radius: 14px !important;
+  color: var(--c-text) !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: var(--c-gold) !important;
+  box-shadow: 0 0 0 3px rgba(0,255,136,0.15) !important;
+}
+
+/* Primary buttons across the app become neon */
+.casino-neon-gradient,
+.juicy-btn,
+button.bg-primary,
+[data-variant="default"].inline-flex {
+  background: linear-gradient(135deg, var(--c-gold), var(--c-gold2)) !important;
+  color: #000 !important;
+  font-weight: 800 !important;
+  border: none !important;
+  box-shadow: var(--shadow-gold) !important;
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1) !important;
+}
+.casino-neon-gradient:hover,
+.juicy-btn:hover,
+button.bg-primary:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 40px rgba(0,255,136,0.6), 0 8px 30px rgba(0,0,0,0.4) !important;
+}
+.casino-neon-gradient:active,
+.juicy-btn:active,
+button.bg-primary:active {
+  transform: scale(0.95);
+}
+
+/* Dialog/modal styling */
+[role="dialog"] > div[class*="bg-"],
+[data-state="open"][class*="DialogContent"],
+.fixed[class*="z-50"] > [class*="rounded"] {
+  background: var(--c-glass) !important;
+  backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--c-border) !important;
+  border-radius: var(--radius-xl) !important;
+}
+/* Backdrop */
+[data-state="open"][class*="bg-black"] {
+  background: rgba(0,0,0,0.85) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* Cinematic bottom nav */
+.cinema-bottom-nav {
+  background: rgba(3,0,15,0.85) !important;
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  border-top: 1px solid rgba(0,255,136,0.12) !important;
+}
+
+/* Tab press spring */
+@keyframes tab-press { 0% { transform: scale(1); } 30% { transform: scale(0.85); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.tab-press:active { animation: tab-press 0.32s cubic-bezier(0.34,1.56,0.64,1); }
+
+/* Loss flash + shake */
+@keyframes loss-flash { 0%,100% { background-color: transparent; } 30% { background-color: rgba(255,58,58,0.25); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.loss-flash { animation: loss-flash 0.4s ease-out, shake 0.4s ease-out; }
+
+/* Starfield (Aviator/Crash bg) */
+.starfield { position: relative; overflow: hidden; background: linear-gradient(180deg, #07011A 0%, #1a0533 50%, #03000F 100%); }
+.starfield::before, .starfield::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 24% 71%, #fff, transparent),
+    radial-gradient(1px 1px at 38% 9%, #fff8, transparent),
+    radial-gradient(2px 2px at 51% 44%, #fff, transparent),
+    radial-gradient(1px 1px at 67% 23%, #fff, transparent),
+    radial-gradient(1px 1px at 78% 81%, #fff8, transparent),
+    radial-gradient(1px 1px at 89% 35%, #fff, transparent),
+    radial-gradient(2px 2px at 6% 55%, #00FF888c, transparent),
+    radial-gradient(1px 1px at 44% 87%, #00FF888c, transparent);
+  background-size: 100% 100%;
+  animation: stars-drift 60s linear infinite;
+  opacity: 0.85;
+}
+.starfield::after { animation-duration: 90s; animation-direction: reverse; opacity: 0.5; transform: scale(1.5); }
+@keyframes stars-drift { from { transform: translateY(0); } to { transform: translateY(-200px); } }
+.starfield-horizon::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--c-neon), transparent);
+  box-shadow: 0 0 20px var(--c-neon), 0 0 40px var(--c-neon);
+  z-index: 1;
+}
+
+/* Animated avatar gold ring */
+.avatar-gold-ring { position: relative; padding: 3px; border-radius: 9999px; background: conic-gradient(from var(--angle, 0deg), var(--c-gold), var(--c-purple), var(--c-pink), var(--c-gold)); animation: border-spin 5s linear infinite; }
+
+/* Tabs sliding indicator helper */
+.tab-underline { position: relative; }
+.tab-underline[data-state="active"]::after {
+  content: ''; position: absolute; left: 10%; right: 10%; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold2));
+  border-radius: 3px; box-shadow: 0 0 10px var(--c-gold);
+}
+
+/* ===== Auto-trigger result animations via data attribute ===== */
+[data-result="loss"] { animation: loss-flash 0.4s ease-out, shake 0.4s ease-out; }
+[data-result="win"]::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: rgba(255,255,255,0.35); animation: win-flash 0.18s ease-out;
+}
+@keyframes win-flash { from { opacity: 1; } to { opacity: 0; } }
+
+/* Win amount pop */
+@keyframes win-pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.win-pop {
+  animation: win-pop 0.55s cubic-bezier(0.34,1.56,0.64,1) both;
+  background: linear-gradient(90deg, var(--c-success), #fff, var(--c-success));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+}
+
+/* Mines safe cell pulse */
+@keyframes safe-pulse { 0%,100% { box-shadow: 0 0 0 rgba(0,255,136,0); } 50% { box-shadow: 0 0 24px rgba(0,255,136,0.7); } }
+.safe-pulse { animation: safe-pulse 0.6s ease-out; }
+
+/* ============== PASS 6 — PAGE-LEVEL RETROFIT ============== */
+
+/* Auto cinema-page entrance for app pages */
+main, [data-page], .page-root {
+  animation: pageEnter 0.45s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* Status pills — color-coded (success / pending / failed) */
+.status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 9999px;
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  border: 1px solid currentColor;
+}
+.status-pill[data-status="success"],
+.status-pill[data-status="completed"],
+.status-pill[data-status="credited"],
+.status-pill[data-status="approved"],
+.status-pill[data-status="won"] {
+  color: hsl(140, 70%, 60%); background: hsl(140, 70%, 50% / 0.1);
+}
+.status-pill[data-status="pending"],
+.status-pill[data-status="processing"] {
+  color: hsl(45, 95%, 60%); background: hsl(45, 95%, 50% / 0.1);
+}
+.status-pill[data-status="failed"],
+.status-pill[data-status="rejected"],
+.status-pill[data-status="lost"],
+.status-pill[data-status="cancelled"] {
+  color: hsl(0, 80%, 65%); background: hsl(0, 80%, 50% / 0.1);
+}
+
+/* Auto-shimmer numeric monetary amounts that opt-in via .amount-shimmer */
+.amount-shimmer {
+  background: linear-gradient(90deg, var(--c-gold), #fff, var(--c-gold2), var(--c-gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Animated tab indicator for shadcn Tabs (Crypto/Card/PayPal etc.) */
+[role="tablist"] { position: relative; }
+[role="tab"][data-state="active"] {
+  color: var(--c-gold) !important;
+  position: relative;
+}
+[role="tab"][data-state="active"]::after {
+  content: ''; position: absolute; left: 12%; right: 12%; bottom: -2px; height: 3px;
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold2));
+  border-radius: 3px; box-shadow: 0 0 12px var(--c-gold);
+  animation: pageEnter 0.3s ease-out;
+}
+
+/* Approve / Reject admin action buttons */
+button[data-action="approve"] {
+  background: linear-gradient(135deg, hsl(140,70%,45%), hsl(140,70%,55%)) !important;
+  color: #000 !important; font-weight: 800 !important;
+}
+button[data-action="reject"] {
+  background: linear-gradient(135deg, hsl(0,75%,50%), hsl(0,75%,60%)) !important;
+  color: #fff !important; font-weight: 800 !important;
+}
+
+/* ============== MOBILE PERFORMANCE ============== */
+@media (max-width: 768px) {
+  /* Kill expensive backdrop-filter on mobile — solid background instead */
+  .glass-card,
+  .dtx-luxury-card,
+  .dtx-card,
+  [class*="dtx-luxury"],
+  .casino-glass,
+  [data-slot="card"],
+  .rounded-lg.border.bg-card,
+  [role="dialog"] > div[class*="bg-"],
+  [data-state="open"][class*="DialogContent"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(7,1,26,0.92) !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4) !important;
+  }
+  .cinema-bottom-nav {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(7,1,26,0.96) !important;
+  }
+  /* Disable heavy ambient animations on mobile */
+  .orb,
+  .starfield::before,
+  .starfield::after,
+  .gradient-border::before,
+  .avatar-gold-ring,
+  .shimmer-text,
+  .amount-shimmer,
+  .marquee-track {
+    animation: none !important;
+  }
+  /* Hide ambient orbs entirely on mobile (decorative only) */
+  .orb { display: none !important; }
+  /* Simpler hover — no transforms that trigger layout */
+  .glass-card:hover { transform: none; box-shadow: 0 4px 16px rgba(0,0,0,0.4) !important; }
+  /* Promote game grid cards to GPU layer */
+  .game-grid > * { transform: translateZ(0); will-change: transform; }
+}
+
+/* Game grid containment hint always on */
+.game-grid { contain: layout style paint; }
+
+/* ============== GLOBAL PERF: instant tabs, lighter modals ============== */
+/* Instant tab content swap — no fade/slide on tab change */
+[role="tabpanel"] { animation: none !important; transition: none !important; }
+/* Drop the indicator slide-in animation */
+[role="tab"][data-state="active"]::after { animation: none !important; }
+/* Lighter modal overlay everywhere (kill blur, keep dim) */
+[data-radix-dialog-overlay], [data-state="open"][class*="Overlay"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(0,0,0,0.72) !important;
+}
+/* Scroll perf for game grid */
+.game-grid { -webkit-overflow-scrolling: touch; will-change: transform; }
+
+/* =========================================================================
+   GLOBAL ANIMATION KILL-SWITCH
+   Strip ALL transitions, animations, and transforms across the app.
+   Re-enable ONLY inside actual game frames (.casino-game-frame).
+   ========================================================================= */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+  will-change: auto !important;
+}
+/* Re-enable inside game components only */
+.casino-game-frame, .casino-game-frame *,
+.casino-game-frame *::before, .casino-game-frame *::after {
+  animation: revert !important;
+  transition: revert !important;
+  animation-duration: revert !important;
+  transition-duration: revert !important;
+  will-change: revert !important;
+}
+
+/* ============================================================
+   Emerald Vault primitives — additive utilities (visual only)
+   ============================================================ */
+
+/* Body-wide cinematic backdrop, layered behind everything */
+html, body { background: var(--c-bg); color: var(--c-text); }
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(61,217,166,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(31,185,127,0.08) 0%, transparent 70%),
+    linear-gradient(180deg, #04100B 0%, #071C14 55%, #020806 100%);
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay; opacity: 0.5;
+}
+
+/* Glass surface */
+.cine-glass {
+  background: var(--c-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-ground), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.cine-glass-xl { border-radius: var(--radius-xl); }
+
+/* Mint hairline ring */
+.cine-hairline { box-shadow: inset 0 0 0 1px var(--c-hairline); }
+
+/* Ground shadow only */
+.cine-ground { box-shadow: var(--shadow-ground); }
+
+/* Force GPU layer */
+.cine-gpu { transform: translateZ(0); will-change: transform; backface-visibility: hidden; }
+
+/* Cinematic hero card */
+.cine-hero {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(135deg, rgba(61,217,166,0.10), rgba(31,185,127,0.04) 60%, transparent 100%),
+    linear-gradient(180deg, rgba(11,31,23,0.92), rgba(7,28,20,0.96));
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-ground), 0 0 0 1px rgba(61,217,166,0.06) inset;
+}
+.cine-hero::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(61,217,166,0.18), transparent 70%);
+}
+
+/* Gold accent — wins/jackpot only */
+.cine-gold-text {
+  color: var(--c-gold);
+  text-shadow: 0 0 18px rgba(255,204,0,0.45);
+}
+
+/* Mint chip / pill */
+.cine-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(61,217,166,0.08);
+  border: 1px solid var(--c-border);
+  color: var(--c-text);
+  font-weight: 600; font-size: 12px; letter-spacing: 0.3px;
+  transition: transform 160ms ease-out, background 160ms ease-out, border-color 160ms ease-out;
+}
+.cine-chip:hover { background: rgba(61,217,166,0.14); }
+.cine-chip[data-active="true"], .cine-chip.is-active {
+  background: linear-gradient(135deg, rgba(61,217,166,0.22), rgba(31,185,127,0.16));
+  border-color: var(--c-mint);
+  color: var(--c-mint);
+}
+
+/* Section title (Syne) */
+.cine-title {
+  font-family: "Syne", "DM Sans", sans-serif;
+  font-weight: 800; letter-spacing: 0.5px;
+  color: var(--c-text);
+}
+
+/* Game card cinematic surface */
+.cine-card {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(17,52,42,0.7), rgba(7,28,20,0.85));
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-ground);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+  contain: layout paint;
+}
+.cine-card:hover {
+  transform: translateY(-2px) scale(1.015);
+  border-color: var(--c-hairline);
+  box-shadow: var(--shadow-ground), var(--shadow-neon);
+}
+.cine-card::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.55) 100%);
+}
+
+/* Route transition wrapper — opacity only, 160ms */
+.cine-route-fade { animation: cineRouteFade 160ms ease-out both; }
+@keyframes cineRouteFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cine-route-fade { animation: none; }
+}
+
+/* Marquee rail — GPU only */
+.cine-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.cine-marquee-track { display: inline-flex; gap: 24px; animation: cineMarquee 28s linear infinite; will-change: transform; }
+@keyframes cineMarquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.cine-marquee:hover .cine-marquee-track { animation-play-state: paused; }
+
+/* Live dot reuse */
+.cine-live-dot { width:8px; height:8px; background: var(--c-mint); border-radius:50%; box-shadow: 0 0 12px var(--c-mint); display:inline-block; animation: cineLivePulse 1.6s ease-in-out infinite; }
+@keyframes cineLivePulse { 0%,100% { transform: scale(1); opacity:0.9; } 50% { transform: scale(1.25); opacity:1; } }
+
+/* Sticky shell glass (header/topnav/bottomnav) */
+.cine-shell {
+  background: linear-gradient(180deg, rgba(4,16,11,0.92), rgba(4,16,11,0.78));
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  border-color: var(--c-border) !important;
+}
+
+/* Premium scale-tap */
+.cine-tap { transition: transform 120ms ease-out; }
+.cine-tap:active { transform: scale(0.97); }

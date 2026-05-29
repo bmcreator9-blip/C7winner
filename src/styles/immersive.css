@@ -1,0 +1,181 @@
+/* ───────────────────────────────────────────────────────
+   Immersive APK-style visual layer
+   Pure presentation tokens + GPU-only animations.
+   Does NOT override existing UONO theme tokens — these
+   are additive utilities that can be opted into.
+   ─────────────────────────────────────────────────────── */
+
+:root {
+  --imm-bg-deep:    #020408;
+  --imm-bg-mid:     #060d14;
+  --imm-bg-card:    #0a1520;
+  --imm-green:      #3dd9a6;
+  --imm-green-glow: #3dd9a644;
+  --imm-gold:       #ffcc00;
+  --imm-gold-glow:  #ffcc0033;
+  --imm-cyan:       #3dd9a6;
+  --imm-hot:        #ff3355;
+  --imm-purple:     #1fb97f;
+  --imm-glass-bg:     rgba(255,255,255,0.03);
+  --imm-glass-border: rgba(255,255,255,0.08);
+  --imm-blur-sm: blur(8px);
+  --imm-blur-md: blur(16px);
+  --imm-blur-lg: blur(32px);
+}
+
+/* No flash on tap (native feel). Do NOT force overflow:hidden on html/body
+   — the app already manages its own scroll containers and changing that
+   would break long pages. */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Glass surfaces */
+.imm-glass {
+  background: var(--imm-glass-bg);
+  backdrop-filter: var(--imm-blur-md);
+  -webkit-backdrop-filter: var(--imm-blur-md);
+  border: 1px solid var(--imm-glass-border);
+}
+.imm-glass-dark {
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: var(--imm-blur-lg);
+  -webkit-backdrop-filter: var(--imm-blur-lg);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Neon glow helpers */
+.imm-glow-green {
+  box-shadow:
+    0 0 20px var(--imm-green-glow),
+    0 0 60px rgba(0,255,136,0.10),
+    inset 0 0 20px rgba(0,255,136,0.05);
+}
+.imm-glow-gold {
+  box-shadow:
+    0 0 20px var(--imm-gold-glow),
+    0 0 60px rgba(255,204,0,0.08);
+}
+.imm-text-glow-green {
+  text-shadow:
+    0 0 10px var(--imm-green),
+    0 0 20px var(--imm-green-glow),
+    0 0 40px rgba(0,255,136,0.3);
+}
+.imm-text-glow-gold {
+  text-shadow:
+    0 0 10px var(--imm-gold),
+    0 0 30px var(--imm-gold-glow);
+}
+
+/* Cinematic page transitions */
+.page-enter {
+  animation: pageEnter 0.4s cubic-bezier(0.16,1,0.3,1) forwards;
+  will-change: transform, opacity, filter;
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    filter: blur(0); }
+}
+.page-exit {
+  animation: pageExit 0.25s ease-in forwards;
+}
+@keyframes pageExit {
+  to { opacity: 0; transform: scale(0.97); filter: blur(2px); }
+}
+
+/* Tactile cards / buttons */
+.game-card {
+  transform: translateZ(0);
+  transition:
+    transform 0.15s cubic-bezier(0.34,1.56,0.64,1),
+    box-shadow 0.15s ease;
+  will-change: transform;
+}
+.game-card:active { transform: scale(0.94) translateY(3px); }
+
+.btn-press {
+  transition: transform 0.1s ease;
+  will-change: transform;
+}
+.btn-press:active { transform: scale(0.96); }
+
+/* Liquid shimmer */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255,255,255,0.06) 50%,
+    transparent 60%
+  );
+  animation: shimmerSweep 3s linear infinite;
+  pointer-events: none;
+}
+@keyframes shimmerSweep {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+/* Pulses + float */
+@keyframes livePulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,255,136,0.4); }
+  50%     { box-shadow: 0 0 0 8px transparent; }
+}
+@keyframes goldPulse {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.7; }
+}
+@keyframes immFloat {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-8px); }
+}
+@keyframes rotate360 {
+  to { transform: rotate(360deg); }
+}
+@keyframes rippleOut {
+  from { transform: scale(1);  opacity: 0.6; }
+  to   { transform: scale(3);  opacity: 0;   }
+}
+
+/* Safe area helpers */
+.safe-top    { padding-top:    env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .page-exit, .shimmer::after { animation: none !important; }
+}
+
+/* ============== MOBILE PERFORMANCE GATE ==============
+   On touch devices, heavy backdrop-filter blur + always-on shimmer/float
+   animations are the #1 source of jank on mid/low-tier Android. Disable
+   them entirely. Visual richness on desktop stays untouched. */
+@media (pointer: coarse), (max-width: 768px) {
+  :root {
+    --imm-blur-sm: blur(0);
+    --imm-blur-md: blur(0);
+    --imm-blur-lg: blur(0);
+  }
+  .imm-glass, .imm-glass-dark {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(10,15,20,0.85);
+  }
+  .shimmer::after,
+  .page-enter, .page-exit {
+    animation: none !important;
+  }
+  /* Soften neon halos — large box-shadow blur radii are GPU-expensive */
+  .imm-glow-green, .imm-glow-gold {
+    box-shadow: none !important;
+  }
+}
+

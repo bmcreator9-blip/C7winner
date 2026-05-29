@@ -1,0 +1,1 @@
+DELETE FROM public.admin_login_attempts WHERE success = false AND attempted_at > now() - interval '15 minutes';

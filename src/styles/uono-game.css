@@ -1,0 +1,122 @@
+/* UNO theme overrides scoped to game interiors inside UonoGameShell.
+   Re-skins existing `casino-*` utility classes used by all 13 game components
+   so they respond to the active UNO theme (--uono-* CSS vars set on <html>).
+   No game logic or markup changes required. */
+
+.uono-game-interior {
+  color: var(--uono-text);
+  font-family: var(--uono-font);
+}
+
+/* Surfaces & containers */
+.uono-game-interior .casino-glass,
+.uono-game-interior .casino-card-premium,
+.uono-game-interior .casino-game-frame,
+.uono-game-interior .casino-game-display,
+.uono-game-interior .bg-casino-surface,
+.uono-game-interior .bg-casino-card,
+.uono-game-interior .bg-casino-bg-from,
+.uono-game-interior .bg-casino-bg-to {
+  background: var(--uono-surface) !important;
+  border-color: var(--uono-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--uono-border) inset !important;
+}
+
+.uono-game-interior .casino-glass::before,
+.uono-game-interior .casino-game-frame::before,
+.uono-game-interior .casino-game-display::before {
+  background:
+    radial-gradient(ellipse at top right, var(--uono-accent-soft), transparent 60%) !important;
+}
+
+/* Borders */
+.uono-game-interior .border-casino-border,
+.uono-game-interior [class*="border-casino-"] {
+  border-color: var(--uono-border) !important;
+}
+
+/* Accent text & gradients */
+.uono-game-interior .casino-neon-text,
+.uono-game-interior .casino-gold-text,
+.uono-game-interior .text-casino-neon,
+.uono-game-interior .text-casino-gold {
+  color: var(--uono-accent) !important;
+}
+
+.uono-game-interior .casino-neon-gradient {
+  background: linear-gradient(135deg, var(--uono-cta-from), var(--uono-cta-to)) !important;
+  color: var(--uono-cta-text) !important;
+}
+
+/* Win pop / accent glows */
+.uono-game-interior .win-pop {
+  color: var(--uono-accent) !important;
+  text-shadow: 0 0 18px var(--uono-accent), 0 0 36px var(--uono-accent-soft);
+}
+
+.uono-game-interior .casino-neon-glow {
+  box-shadow: 0 0 24px var(--uono-accent-soft), 0 0 48px var(--uono-accent-soft) !important;
+}
+
+.uono-game-interior .casino-multiplier-glow {
+  text-shadow:
+    0 0 12px var(--uono-accent),
+    0 0 24px var(--uono-accent-soft) !important;
+  color: var(--uono-accent) !important;
+}
+
+/* Inputs */
+.uono-game-interior input[type="text"],
+.uono-game-interior input[type="number"],
+.uono-game-interior input:not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+  background: var(--uono-surface-2) !important;
+  border-color: var(--uono-border) !important;
+  color: var(--uono-text) !important;
+}
+
+.uono-game-interior input[type="range"] {
+  accent-color: var(--uono-accent);
+}
+
+/* Primary CTA — any button labelled juicy / casino neon */
+.uono-game-interior .juicy-btn,
+.uono-game-interior button.casino-neon-gradient {
+  background: linear-gradient(135deg, var(--uono-cta-from), var(--uono-cta-to)) !important;
+  color: var(--uono-cta-text) !important;
+  border: 1px solid var(--uono-accent) !important;
+  box-shadow: 0 4px 18px var(--uono-accent-soft), 0 0 0 1px var(--uono-accent-soft) inset !important;
+  font-family: var(--uono-font) !important;
+  letter-spacing: 0.5px;
+}
+
+.uono-game-interior .juicy-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Secondary buttons (½, 2x, switch direction, etc.) */
+.uono-game-interior button[class*="bg-casino-surface"],
+.uono-game-interior button.bg-casino-surface {
+  background: var(--uono-surface-2) !important;
+  border-color: var(--uono-border) !important;
+  color: var(--uono-text) !important;
+}
+
+/* Dim text */
+.uono-game-interior .text-casino-text-dim,
+.uono-game-interior [class*="text-[hsl(222,15%"] {
+  color: var(--uono-text-dim) !important;
+}
+
+/* Headings inside game cards */
+.uono-game-interior h1,
+.uono-game-interior h2,
+.uono-game-interior h3 {
+  color: var(--uono-text) !important;
+  font-family: var(--uono-font) !important;
+  letter-spacing: 0.5px;
+}
+
+/* Loss color */
+.uono-game-interior [class*="text-[hsl(1,83%"] {
+  color: var(--uono-danger) !important;
+}

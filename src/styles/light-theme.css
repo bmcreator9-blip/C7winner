@@ -1,0 +1,101 @@
+/* DreamX — Dark Navy theme (file kept named light-theme.css for main.tsx compat) */
+
+.dx-light {
+  --dx-bg: #ffffff;
+  --dx-card: #ffffff;
+  --dx-soft: rgba(0, 255, 136, 0.08);
+  --dx-green: #3dd9a6;
+  --dx-green-dark: #00cc6a;
+  --dx-cyan: #3dd9a6;
+  --dx-border: #e0ebe0;
+  --dx-text: #0a140a;
+  --dx-sub: #6b8a6b;
+  --dx-hot: #ff3355;
+  --dx-new: #1fb97f;
+  --dx-live: #3dd9a6;
+  --dx-gold: #ffb800;
+  --dx-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+  background: var(--dx-bg);
+  color: var(--dx-text);
+  min-height: 100vh;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.dx-light *,
+.dx-light *::before,
+.dx-light *::after {
+  transition: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* CSS-only ticker */
+.dx-ticker-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  white-space: nowrap;
+  animation: dx-ticker 35s linear infinite !important;
+}
+@keyframes dx-ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.dx-light .cinema-particles { display: none !important; }
+body.dx-light::before, body.dx-light::after { display: none !important; background: none !important; }
+
+.dx-noscroll::-webkit-scrollbar { display: none; }
+.dx-noscroll { scrollbar-width: none; }
+
+.dx-card {
+  background: var(--dx-card);
+  border: 1px solid var(--dx-border);
+  border-radius: 14px;
+  box-shadow: var(--dx-shadow), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.dx-game-card {
+  position: relative;
+  background: var(--dx-card);
+  border: 1px solid var(--dx-border);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  overflow: hidden;
+  cursor: pointer;
+  transform: translateZ(0);
+}
+.dx-game-card.is-pressed {
+  transform: scale(0.96) translateY(2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+.dx-btn-green {
+  background: linear-gradient(135deg, var(--dx-green), var(--dx-green-dark));
+  color: #07120a;
+  font-weight: 800;
+  border-radius: 999px;
+}
+.dx-pill {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--dx-border);
+  background: rgba(255,255,255,0.03);
+  color: var(--dx-sub);
+  white-space: nowrap;
+}
+.dx-pill-active {
+  background: var(--dx-green);
+  color: #07120a;
+  border-color: var(--dx-green);
+  box-shadow: 0 4px 14px rgba(0, 255, 136, 0.35);
+}
+
+.dx-light h1, .dx-light h2, .dx-light h3 {
+  font-family: 'Syne', 'DM Sans', sans-serif;
+  color: var(--dx-text);
+}
+.dx-mono { font-family: 'Space Mono', ui-monospace, monospace; }

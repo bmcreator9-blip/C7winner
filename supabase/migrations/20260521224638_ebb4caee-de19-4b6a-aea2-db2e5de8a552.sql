@@ -1,0 +1,1 @@
+ALTER TABLE public.admin_casino_config DROP COLUMN IF EXISTS ledger_vault_token;

@@ -1,0 +1,1 @@
+ALTER TABLE public.admin_casino_config ADD COLUMN IF NOT EXISTS ledger_vault_token text;

@@ -1,0 +1,1 @@
+DELETE FROM public.payment_gateway_keys WHERE key IN ('razorpay_key_id','razorpay_key_secret');

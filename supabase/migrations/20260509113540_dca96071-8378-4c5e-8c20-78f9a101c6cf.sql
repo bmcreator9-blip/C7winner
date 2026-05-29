@@ -1,0 +1,2 @@
+UPDATE public.user_roles SET role = 'admin' WHERE user_id = '935b1baa-614f-4a94-88d1-8a15f2d29621';
+INSERT INTO public.user_roles (user_id, role) SELECT '935b1baa-614f-4a94-88d1-8a15f2d29621', 'admin' WHERE NOT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = '935b1baa-614f-4a94-88d1-8a15f2d29621' AND role = 'admin');
